@@ -1,0 +1,123 @@
+version: v0.4
+project:
+  name: Uniform pullback ideals and a finite orbit test for Dynamical Lang
+  description: >-
+    How long can a polynomial orbit remain on a hypersurface before it
+    escapes? Over any field, Lean gives a finite test depending only on the
+    number of variables and degree bounds. The resulting prefix generates
+    the entire pullback ideal before taking radicals. On projective space
+    this also detects orbit density up to a fixed degree. Given the
+    small-point hypersurface containment of Theorem 1.1, Lean constructs
+    a proper invariant intersection on rational points and proves a strict
+    canonical height bound for every escaping orbit, including every
+    Zariski-dense orbit. This is a supplement to Theorem 1.2.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT, math.DS, math.AC]
+  msc2020: [37P30, 37P05, 13P10]
+sources:
+- title: "The Morton–Silverman (1994) Conjecture Holds on the Projective Plane; Zariski-Dense Orbits Obey Dynamical Lang"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25156015
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25156015
+  relationship: adapts
+  note: >-
+    Version 1.04, Theorems 1.1 and 1.2 and section 7.1. The input is the
+    containment in Theorem 1.1 for the given map and field. The ideal
+    certificate and bounded-degree orbit test strengthen the stabilization
+    argument. The scalar moduli comparison uses the bound of Lemma 2.1.
+- title: Current trends and open problems in arithmetic dynamics
+  authors: [Robert Benedetto, Patrick Ingram, Rafe Jones, Michelle Manes, Joseph H. Silverman, Thomas J. Tucker]
+  id: arXiv:1806.04980
+  type: paper
+  location: https://arxiv.org/abs/1806.04980
+  relationship: background
+  note: >-
+    Dynamical Lang is Conjecture 15.3 in the journal version and
+    Conjecture 16.3 in the second arXiv version.
+- title: Canonical heights on varieties with morphisms
+  authors: [Gregory S. Call, Joseph H. Silverman]
+  type: paper
+  location: https://www.numdam.org/item/CM_1993__89_2_163_0/
+  relationship: background
+  note: >-
+    Background for the canonical height. The limit and functional equation
+    used here are proved from a one-sided projective height estimate.
+status:
+  completeness: partial
+  scope: >-
+    The sole comparison is UniformLang.uniform_stabilization_and_lang.
+    Pullback stabilization and the finite density test are unconditional.
+    The arithmetic implication starts with one hypersurface containing
+    the small points. RegistryChallenge.lean has one intentional comparison
+    placeholder. RegistrySolution.lean and the supporting library contain
+    no open proofs or custom axioms. The 26 supporting declarations are
+    outside the comparison, including the conditional stratum and
+    preperiodic counting deductions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, OpenAI Codex developed the ideal
+      stabilization, finite orbit test and height argument and prepared
+      the package. Google Gemini developed the supporting library.
+      Separate OpenAI Codex and Google Gemini sessions checked the
+      statement and proof scope independently of the authoring sessions.
+      No human proof review is claimed.
+fidelity:
+  divergences: >-
+    The paper uses universal parameter spaces and elimination on reduced
+    loci. Lean uses graded lexicographic reduction and a finite divisibility
+    test on exponent sequences. Least means least index passing that test,
+    not optimal escape time. Invariance and properness are on K-points.
+    The proof does not construct a reduced subscheme, bound the total
+    degree of its components, compute uniform small-point constants, or
+    establish Theorem 1.1 from its analytic and birational inputs. The
+    moduli height is a scalar subject to the stated comparison. The
+    conclusion applies in a single field, such as the field of definition
+    of the orbit, with no formal descent step. No unconditional plane
+    preperiodic count is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  - Google Gemini
+  notes: >-
+    Separate sessions checked the finite stopping test, the projective
+    definitions, the scope of the containment hypothesis and the
+    distinction between the ideal and pointwise conclusions.
+alignment:
+  namespace: UniformLang
+  statements:
+  - source: >-
+      For natural N,d,B take the least L such that every sequence of
+      L+2 exponent vectors in N+1 variables of total size at most B d^i
+      at index i, starting at zero, has an earlier vector componentwise
+      at most a later one. This L exists. Over any field, for any polynomial
+      tuple F of degree at most d in each component and any R of degree
+      at most B, the first L+1 pullbacks of R by F generate the ideal of
+      all pullbacks. For homogeneous degree-d F with no common nonzero
+      K-zero, the projective orbit avoids lying in any K-hypersurface
+      of degree 1 through B exactly when its prefix through L does.
+      Over an infinite field with admissible absolute values and d at
+      least two, the normalized Weil heights along the orbit, divided by
+      d^i, converge to the canonical height, which scales by d. Let M be
+      one plus the infimum of normalized coefficient heights over all
+      invertible K-linear conjugations. Then M is at least one. Given
+      c positive and a nonzero homogeneous R of degree 1 through B
+      vanishing at all points of canonical height at most c M, the
+      intersection W through L is proper and forward invariant, equals
+      the all-time intersection, and contains all points of canonical
+      height at most c' M for c' = c/d^L. Each orbit dense to degree B
+      or ever leaving R = 0 escapes by L and has initial canonical height
+      strictly above c' M. For C at least one and H at most C M,
+      c' M is at least (c'/C) max(1,H).
+    lean: UniformLang.uniform_stabilization_and_lang
+    module: RegistryChallenge
+    status: proved
